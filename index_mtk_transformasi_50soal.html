@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTK Transformasi - Materi dan 50 Soal</title>
+<style>
+:root {
+  --card: rgba(10,18,34,.84);
+  --card2: rgba(17,24,39,.90);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --line: rgba(255,255,255,.12);
+  --accent: #38bdf8;
+  --accent2: #22c55e;
+  --warn: #f59e0b;
+  --shadow: 0 18px 42px rgba(0,0,0,.35);
+  --radius: 24px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text); background: #000;
+}
+body {
+  background: linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.72)), url("foto22.jpg") center/cover fixed no-repeat;
+}
+.screen {
+  min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.screen.active { display: flex; }
+.wrap { width: min(1000px, 100%); margin: auto; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.pad { padding: 18px 16px 20px; }
+h1 { margin: 0 0 8px; text-align: center; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.15; }
+h2 { margin: 18px 0 8px; font-size: 20px; }
+h3 { margin: 16px 0 8px; font-size: 18px; }
+p, li { line-height: 1.65; }
+.subtitle { text-align: center; color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+.material { max-height: 68vh; overflow: auto; padding-right: 4px; }
+.material code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 8px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.btn {
+  appearance: none; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 15px;
+  padding: 13px 18px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), #2563eb);
+  box-shadow: 0 12px 28px rgba(37,99,235,.35);
+}
+.btn.secondary { background: linear-gradient(135deg, #64748b, #334155); box-shadow: none; }
+.btn.success { background: linear-gradient(135deg, var(--accent2), #16a34a); box-shadow: 0 12px 28px rgba(34,197,94,.28); }
+.btn.warn { background: linear-gradient(135deg, var(--warn), #d97706); box-shadow: 0 12px 28px rgba(245,158,11,.28); }
+.pill {
+  display: inline-block; padding: 7px 12px; border-radius: 999px; background: rgba(56,189,248,.16);
+  border: 1px solid rgba(56,189,248,.25); color: #dbeafe; font-size: 13px; margin-bottom: 10px;
+}
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 12px; color: var(--muted); font-size: 14px;
+}
+.progress { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 18px; }
+.bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #60a5fa); transition: width .3s ease; }
+.qtitle { font-size: clamp(22px, 5vw, 34px); line-height: 1.35; margin: 0 0 16px; }
+.choices { display: grid; gap: 12px; }
+.choice {
+  width: 100%; text-align: left; border: 1px solid rgba(255,255,255,.10); border-radius: 22px;
+  background: var(--card2); color: #fff; padding: 15px 16px; font-size: 15px; line-height: 1.5; cursor: pointer;
+}
+.choice:hover { background: rgba(30,41,59,.96); }
+.choice.disabled { cursor: not-allowed; opacity: .95; }
+.choice.correct { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.55); }
+.choice.wrong { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.55); }
+.feedback {
+  display: none; margin-top: 16px; padding: 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.10);
+  background: rgba(15,23,42,.86);
+}
+.feedback.show { display: block; }
+.status { font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+.status.ok { color: #86efac; }
+.status.no { color: #fca5a5; }
+.label { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: #93c5fd; margin: 10px 0 5px; font-weight: 700; }
+.answerLine { color: #e2e8f0; line-height: 1.6; }
+.reviewBox { margin-top: 14px; display: grid; gap: 12px; }
+.reviewItem {
+  padding: 14px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); text-align: left;
+}
+.reviewItem h4 { margin: 0 0 6px; font-size: 16px; }
+.reviewItem .bad { color: #fecaca; }
+.reviewItem .good { color: #bbf7d0; }
+.note { color: var(--muted); text-align: center; font-size: 13px; line-height: 1.5; margin-top: 10px; }
+.hidden { display: none !important; }
+@media (max-width: 640px) {
+  .screen { padding: 10px; }
+  .pad { padding: 16px 12px 18px; }
+  .material { max-height: 64vh; }
+}
+</style>
+</head>
+<body>
+<audio id="bgm" autoplay loop preload="auto">
+  <source src="musik222.mp3" type="audio/mpeg">
+</audio>
+
+<section id="screen-material" class="screen active">
+  <div class="wrap">
+    <div class="card pad">
+      <h1>Materi MTK - Transformasi</h1>
+      <p class="subtitle">Halaman pertama berisi materi lengkap. Halaman kedua sampai seterusnya berisi 50 soal, satu soal per halaman.</p>
+      <div class="material">
+<p>Kuburan aja bisa “dipindahin” di soal transformasi, bedanya dia nggak ngitung koordinat.</p>
+<p>Materi ini fokus pada <strong>transformasi</strong>: translasi, refleksi, rotasi, dan dilatasi.</p>
+
+<h2>A. Translasi</h2>
+<p><strong>Translasi</strong> adalah pergeseran suatu titik, garis, atau bangun tanpa mengubah bentuk dan ukuran.</p>
+<p>Jika translasi ditulis <code>T=(a,b)</code>, maka bayangan titik <code>(x,y)</code> adalah <code>(x+a, y+b)</code>.</p>
+<p>Jika diketahui titik asal dan bayangan, maka translasi <code>T=(x'-x, y'-y)</code>.</p>
+<p>Jika diketahui bayangan dan translasi, maka titik asal <code>(x'-a, y'-b)</code>.</p>
+<p>Contoh: <code>(2,3)</code> ditranslasi oleh <code>(4,-1)</code> menjadi <code>(6,2)</code>.</p>
+
+<h2>B. Refleksi</h2>
+<p><strong>Refleksi</strong> adalah pencerminan suatu titik atau bangun terhadap garis tertentu.</p>
+<ul>
+  <li>terhadap sumbu x: <code>(x,y) → (x,-y)</code></li>
+  <li>terhadap sumbu y: <code>(x,y) → (-x,y)</code></li>
+  <li>terhadap titik O(0,0): <code>(x,y) → (-x,-y)</code></li>
+  <li>terhadap <code>y=x</code>: <code>(x,y) → (y,x)</code></li>
+  <li>terhadap <code>y=-x</code>: <code>(x,y) → (-y,-x)</code></li>
+  <li>terhadap <code>y=k</code>: <code>(x,y) → (x,2k-y)</code></li>
+  <li>terhadap <code>x=h</code>: <code>(x,y) → (2h-x,y)</code></li>
+</ul>
+<p>Contoh: <code>(2,7)</code> direfleksikan terhadap <code>y=3</code> menjadi <code>(2,-1)</code>.</p>
+
+<h2>C. Rotasi</h2>
+<p><strong>Rotasi</strong> adalah perputaran suatu titik atau bangun terhadap titik pusat tertentu dengan sudut tertentu.</p>
+<p>Berlawanan arah jarum jam = positif, searah jarum jam = negatif.</p>
+<ul>
+  <li>90° terhadap pusat (0,0): <code>(x,y) → (-y,x)</code></li>
+  <li>-90° terhadap pusat (0,0): <code>(x,y) → (y,-x)</code></li>
+  <li>180° terhadap pusat (0,0): <code>(x,y) → (-x,-y)</code></li>
+</ul>
+<p>Jika pusat rotasi <code>(a,b)</code>, kurangi titik dengan pusat, rotasikan, lalu tambah lagi dengan pusat.</p>
+<p>Untuk 180° dengan pusat <code>(a,b)</code>: <code>(2a-x, 2b-y)</code>.</p>
+<p>Contoh: <code>(4,3)</code> diputar terhadap <code>(1,1)</code> sebesar 180° menjadi <code>(-2,-1)</code>.</p>
+
+<h2>D. Dilatasi</h2>
+<p><strong>Dilatasi</strong> adalah perkalian skala pada suatu titik atau bangun terhadap pusat tertentu.</p>
+<ul>
+  <li><code>k &gt; 1</code> → diperbesar</li>
+  <li><code>0 &lt; k &lt; 1</code> → diperkecil</li>
+  <li><code>k &lt; 0</code> → bayangan berada di sisi berlawanan terhadap pusat</li>
+</ul>
+<p>Pusat <code>O(0,0)</code>: <code>(x,y) → (kx,ky)</code></p>
+<p>Pusat <code>(a,b)</code>: <code>(x,y) → (a+k(x-a), b+k(y-b))</code></p>
+<p>Contoh: <code>(2,3)</code> dengan faktor skala 2 menjadi <code>(4,6)</code>.</p>
+<p>Contoh: <code>(4,5)</code>, pusat <code>(1,1)</code>, faktor skala 2 menjadi <code>(7,9)</code>.</p>
+<p>Contoh: <code>(5,3)</code>, pusat <code>(1,1)</code>, faktor skala <code>1/2</code> menjadi <code>(3,2)</code>.</p>
+<p>Contoh: <code>(2,1)</code>, pusat <code>(0,0)</code>, faktor skala <code>-2</code> menjadi <code>(-4,-2)</code>.</p>
+<p>Jika pusat di <code>(0,0)</code>, faktor skala dapat dicari dengan <code>k=x'/x=y'/y</code>.</p>
+
+<h2>Cara cepat bedain jenis soal</h2>
+<ul>
+  <li>kata <strong>geser</strong> → translasi</li>
+  <li>kata <strong>cermin</strong> → refleksi</li>
+  <li>kata <strong>putar</strong> → rotasi</li>
+  <li>kata <strong>perbesar/perkecil</strong> → dilatasi</li>
+</ul>
+</div>
+      <div class="actions">
+        <button class="btn" id="startBtn">Mulai 50 Soal</button>
+      </div>
+      <div class="note">Latar memakai <strong>foto22.jpg</strong> dan musik memakai <strong>musik222.mp3</strong> seperti versi sebelumnya. Di beberapa HP, autoplay audio bisa menunggu satu sentuhan pertama karena aturan browser.</div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <div class="wrap" style="max-width:780px;">
+    <div class="card pad">
+      <div class="pill">MTK Transformasi • 50 soal • 1 soal per halaman</div>
+      <div class="topbar">
+        <span id="counter">Soal 1 dari 50</span>
+        <span id="scoreLive">Skor sementara: 0</span>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <h2 class="qtitle" id="questionText"></h2>
+      <div class="choices" id="choicesBox"></div>
+
+      <div class="feedback" id="feedbackBox">
+        <div class="status" id="statusText"></div>
+        <div class="label">Jawaban kamu</div>
+        <div class="answerLine" id="yourAnswer"></div>
+        <div class="label">Jawaban benar</div>
+        <div class="answerLine" id="correctAnswer"></div>
+        <div class="label">Bukti dari materi</div>
+        <div class="answerLine" id="proofText"></div>
+        <div class="label">Penjelasan detail</div>
+        <div class="answerLine" id="explainText"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary hidden" id="prevBtn">Kembali ke soal sebelumnya</button>
+        <button class="btn success hidden" id="nextBtn">Lanjut ke soal berikutnya</button>
+        <button class="btn warn hidden" id="finishBtn">Lihat hasil akhir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-result" class="screen">
+  <div class="wrap" style="max-width:820px;">
+    <div class="card pad" style="text-align:center;">
+      <div class="pill">Hasil Akhir</div>
+      <h1 style="margin-bottom:4px;">Nilai Kamu</h1>
+      <div id="finalScore" style="font-size:clamp(44px,12vw,76px);font-weight:900;color:#7dd3fc;">0</div>
+      <p class="subtitle" id="scoreSummary"></p>
+      <div class="actions">
+        <button class="btn success" id="reviewBtn">Lihat ulang jawaban</button>
+        <button class="btn secondary" id="restartBtn">Ulang dari awal</button>
+      </div>
+      <div class="reviewBox" id="wrongReview"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const QUESTIONS = [{"question": "Translasi adalah ...", "options": ["perkalian skala terhadap pusat tertentu", "perputaran terhadap titik pusat", "pergeseran suatu titik, garis, atau bangun tanpa mengubah bentuk dan ukuran", "pencerminan terhadap garis tertentu"], "correctIndex": 2, "proof": "Materi menyebut translasi sebagai pergeseran tanpa mengubah bentuk dan ukuran.", "explanation": "Pada translasi, bangun hanya bergeser posisinya. Bentuk dan ukurannya tetap."}, {"question": "Rumus bayangan titik (x,y) oleh translasi T=(a,b) adalah ...", "options": ["(x+a, y+b)", "(-x+a, -y+b)", "(x-a, y-b)", "(y+a, x+b)"], "correctIndex": 0, "proof": "Pada materi tertulis bahwa translasi T=(a,b) memetakan (x,y) menjadi (x+a, y+b).", "explanation": "Komponen a ditambahkan ke x, dan b ditambahkan ke y."}, {"question": "Titik (2,3) ditranslasi oleh T=(4,-1). Bayangannya adalah ...", "options": ["(2,2)", "(6,2)", "(5,2)", "(6,4)"], "correctIndex": 1, "proof": "Contoh pada materi: (2,3) oleh (4,-1) menjadi (6,2).", "explanation": "Hitung x'=2+4=6 dan y'=3-1=2."}, {"question": "Jika titik asal A(1,2) menjadi A'(5,7), maka translasi T adalah ...", "options": ["(3,5)", "(4,4)", "(6,9)", "(4,5)"], "correctIndex": 3, "proof": "Materi memberi rumus T=(x'-x, y'-y).", "explanation": "Kurangkan bayangan dengan titik asal: (5-1, 7-2) = (4,5)."}, {"question": "Jika bayangan A'(8,6) dan translasi T=(3,2), maka titik asal A adalah ...", "options": ["(5,8)", "(6,4)", "(5,4)", "(11,8)"], "correctIndex": 2, "proof": "Materi memberi rumus titik asal (x'-a, y'-b).", "explanation": "Hitung mundur dari bayangan: (8-3, 6-2) = (5,4)."}, {"question": "Titik (-2,4) ditranslasi oleh T=(5,-3). Bayangannya adalah ...", "options": ["(7,1)", "(3,1)", "(-7,1)", "(3,7)"], "correctIndex": 1, "proof": "Materi memberi contoh A(-2,4) dengan T=(5,-3) menghasilkan (3,1).", "explanation": "Hitung -2+5=3 dan 4-3=1."}, {"question": "Jika suatu garis ditranslasi, maka ...", "options": ["panjang garis selalu berkurang", "garis berubah menjadi titik", "gradien selalu berubah", "semua titik pada garis ikut bergeser"], "correctIndex": 3, "proof": "Materi menyatakan semua titik pada garis ikut bergeser.", "explanation": "Translasi berlaku pada seluruh titik pembentuk garis."}, {"question": "Pada translasi, gradien garis ...", "options": ["selalu berkurang", "tetap", "selalu bertambah", "menjadi nol"], "correctIndex": 1, "proof": "Materi menulis bahwa garis bergeser tetapi gradien tetap.", "explanation": "Translasi hanya menggeser letak garis, tidak mengubah kemiringannya."}, {"question": "Kata kunci yang paling menunjukkan soal translasi adalah ...", "options": ["cermin", "perbesar", "putar", "geser"], "correctIndex": 3, "proof": "Ringkasan materi: kata geser → translasi.", "explanation": "Jika soalnya menyuruh menggeser, itu berarti translasi."}, {"question": "Yang berubah pada translasi adalah ...", "options": ["jenis bangun", "posisi bangun", "bentuk bangun", "ukuran bangun"], "correctIndex": 1, "proof": "Materi menyebut translasi tidak mengubah bentuk dan ukuran.", "explanation": "Yang berubah hanya letak atau posisi bangun."}, {"question": "Refleksi adalah ...", "options": ["perkalian skala bangun", "perputaran bangun", "pencerminan suatu titik atau bangun terhadap garis tertentu", "pergeseran bangun"], "correctIndex": 2, "proof": "Materi menyebut refleksi sebagai pencerminan terhadap garis tertentu.", "explanation": "Refleksi membuat bayangan seperti cermin terhadap suatu garis."}, {"question": "Bayangan titik (3,5) jika direfleksikan terhadap sumbu x adalah ...", "options": ["(3,-5)", "(5,3)", "(-3,-5)", "(-3,5)"], "correctIndex": 0, "proof": "Materi: refleksi sumbu x adalah (x,y) → (x,-y).", "explanation": "Pada sumbu x, x tetap dan y berubah tanda."}, {"question": "Bayangan titik (4,-2) jika direfleksikan terhadap sumbu y adalah ...", "options": ["(-4,-2)", "(-4,2)", "(4,2)", "(2,-4)"], "correctIndex": 0, "proof": "Materi: refleksi sumbu y adalah (x,y) → (-x,y).", "explanation": "Pada sumbu y, y tetap dan x berubah tanda."}, {"question": "Bayangan titik (2,7) jika direfleksikan terhadap titik pusat O(0,0) adalah ...", "options": ["(7,2)", "(-2,-7)", "(-2,7)", "(2,-7)"], "correctIndex": 1, "proof": "Materi: refleksi terhadap O(0,0) adalah (x,y) → (-x,-y).", "explanation": "Kedua koordinat berubah tanda."}, {"question": "Bayangan titik (2,5) jika direfleksikan terhadap garis y=x adalah ...", "options": ["(-5,-2)", "(2,-5)", "(5,2)", "(5,-2)"], "correctIndex": 2, "proof": "Materi: refleksi terhadap y=x adalah (x,y) → (y,x).", "explanation": "Pada y=x, posisi x dan y ditukar."}, {"question": "Bayangan titik (3,1) jika direfleksikan terhadap garis y=-x adalah ...", "options": ["(-1,-3)", "(1,3)", "(3,-1)", "(-3,-1)"], "correctIndex": 0, "proof": "Materi: refleksi terhadap y=-x adalah (x,y) → (-y,-x).", "explanation": "Koordinat ditukar lalu keduanya berubah tanda."}, {"question": "Rumus refleksi terhadap garis y=k adalah ...", "options": ["(-x, 2k-y)", "(x, 2k-y)", "(x, y-2k)", "(2k-x, y)"], "correctIndex": 1, "proof": "Materi memberi rumus refleksi terhadap y=k: (x,2k-y).", "explanation": "Pada garis horizontal y=k, x tetap dan y dicerminkan."}, {"question": "Titik (2,7) direfleksikan terhadap y=3. Bayangannya adalah ...", "options": ["(2,1)", "(2,-1)", "(-2,1)", "(-2,-1)"], "correctIndex": 1, "proof": "Contoh pada materi: (2,7) direfleksikan terhadap y=3 menjadi (2,-1).", "explanation": "Gunakan rumus (x,2k-y) = (2,6-7) = (2,-1)."}, {"question": "Rumus refleksi terhadap garis x=h adalah ...", "options": ["(2h-x, y)", "(-x, 2h-y)", "(2h+x, y)", "(x, 2h-y)"], "correctIndex": 0, "proof": "Materi memberi rumus refleksi terhadap x=h: (2h-x,y).", "explanation": "Pada garis vertikal x=h, y tetap dan x dicerminkan."}, {"question": "Titik (6,4) direfleksikan terhadap x=2. Bayangannya adalah ...", "options": ["(2,-4)", "(4,-2)", "(2,4)", "(-2,4)"], "correctIndex": 3, "proof": "Contoh pada materi: (6,4) direfleksikan terhadap x=2 menjadi (-2,4).", "explanation": "Hitung x' = 2·2 - 6 = -2, sedangkan y tetap 4."}, {"question": "Jika titik direfleksikan terhadap sumbu x, koordinat yang berubah tanda adalah ...", "options": ["x", "tidak ada", "y", "x dan y"], "correctIndex": 2, "proof": "Materi: (x,y) → (x,-y).", "explanation": "Karena x tetap, hanya y yang berubah tanda."}, {"question": "Jika titik direfleksikan terhadap sumbu y, koordinat yang berubah tanda adalah ...", "options": ["y", "x", "tidak ada", "x dan y"], "correctIndex": 1, "proof": "Materi: (x,y) → (-x,y).", "explanation": "Karena y tetap, hanya x yang berubah tanda."}, {"question": "Kata kunci yang paling menunjukkan soal refleksi adalah ...", "options": ["putar", "cermin", "perbesar", "geser"], "correctIndex": 1, "proof": "Ringkasan materi: kata cermin → refleksi.", "explanation": "Jika ada kata dicerminkan atau direfleksikan, itu soal refleksi."}, {"question": "Refleksi terhadap titik pusat O(0,0) membuat koordinat ...", "options": ["keduanya tetap", "keduanya berubah tanda", "x tetap", "y tetap"], "correctIndex": 1, "proof": "Materi: refleksi terhadap O(0,0) adalah (x,y) → (-x,-y).", "explanation": "Baik x maupun y sama-sama berubah tanda."}, {"question": "Rotasi adalah ...", "options": ["perkalian skala bangun", "pergeseran bangun", "pencerminan bangun", "perputaran suatu titik atau bangun terhadap titik pusat tertentu dengan sudut tertentu"], "correctIndex": 3, "proof": "Materi menyebut rotasi sebagai perputaran terhadap titik pusat dengan sudut tertentu.", "explanation": "Rotasi selalu berkaitan dengan pusat dan sudut putar."}, {"question": "Dalam rotasi, arah berlawanan arah jarum jam dianggap ...", "options": ["nol", "positif", "negatif", "tetap"], "correctIndex": 1, "proof": "Materi: berlawanan arah jarum jam = positif.", "explanation": "Sudut positif pada rotasi diambil berlawanan arah jarum jam."}, {"question": "Dalam rotasi, arah searah jarum jam dianggap ...", "options": ["negatif", "tetap", "nol", "positif"], "correctIndex": 0, "proof": "Materi: searah jarum jam = negatif.", "explanation": "Sudut negatif pada rotasi diambil searah jarum jam."}, {"question": "Rumus rotasi terhadap pusat (0,0) dengan sudut 90° adalah ...", "options": ["(-x, -y)", "(-y, x)", "(y, -x)", "(x, -y)"], "correctIndex": 1, "proof": "Materi: 90° terhadap pusat (0,0) adalah (x,y) → (-y,x).", "explanation": "Rotasi 90° positif berarti berlawanan arah jarum jam."}, {"question": "Titik (3,2) dirotasikan terhadap pusat (0,0) dengan sudut 90°. Bayangannya adalah ...", "options": ["(-2,3)", "(-3,-2)", "(2,-3)", "(3,-2)"], "correctIndex": 0, "proof": "Contoh pada materi: (3,2) → (-2,3) untuk rotasi 90°.", "explanation": "Gunakan rumus 90°: (x,y) → (-y,x)."}, {"question": "Rumus rotasi terhadap pusat (0,0) dengan sudut -90° adalah ...", "options": ["(-y, x)", "(-x, -y)", "(x, y)", "(y, -x)"], "correctIndex": 3, "proof": "Materi: -90° terhadap pusat (0,0) adalah (x,y) → (y,-x).", "explanation": "Rotasi -90° berarti searah jarum jam 90°."}, {"question": "Titik (3,2) dirotasikan terhadap pusat (0,0) dengan sudut -90°. Bayangannya adalah ...", "options": ["(3,-2)", "(-2,3)", "(2,-3)", "(-3,-2)"], "correctIndex": 2, "proof": "Contoh pada materi: (3,2) → (2,-3) untuk rotasi -90°.", "explanation": "Gunakan rumus -90°: (x,y) → (y,-x)."}, {"question": "Rumus rotasi terhadap pusat (0,0) dengan sudut 180° adalah ...", "options": ["(-y, x)", "(-x, -y)", "(x, -y)", "(y, -x)"], "correctIndex": 1, "proof": "Materi: 180° terhadap pusat (0,0) adalah (x,y) → (-x,-y).", "explanation": "Rotasi 180° membuat titik berada berlawanan terhadap pusat."}, {"question": "Titik (4,-1) dirotasikan terhadap pusat (0,0) dengan sudut 180°. Bayangannya adalah ...", "options": ["(4,1)", "(-1,4)", "(1,-4)", "(-4,1)"], "correctIndex": 3, "proof": "Contoh pada materi: (4,-1) → (-4,1) untuk rotasi 180°.", "explanation": "Gunakan rumus 180°: (x,y) → (-x,-y)."}, {"question": "Jika pusat rotasi bukan (0,0), langkah yang benar adalah ...", "options": ["ubah jadi refleksi lalu rotasi", "kurangi titik dengan pusat, rotasikan, lalu tambah lagi dengan pusat", "rotasikan dulu baru pilih pusat", "kalikan semua koordinat dengan pusat"], "correctIndex": 1, "proof": "Materi menuliskan langkah rotasi dengan pusat (a,b): kurangi titik dengan pusat, pakai rumus biasa, lalu tambah lagi dengan pusat.", "explanation": "Itu adalah cara umum menyelesaikan rotasi dengan pusat sembarang."}, {"question": "Titik (4,3) dirotasikan terhadap pusat (1,1) sebesar 180°. Bayangannya adalah ...", "options": ["(-1,-2)", "(6,5)", "(2,1)", "(-2,-1)"], "correctIndex": 3, "proof": "Contoh pada materi: (4,3) terhadap pusat (1,1) dengan 180° menghasilkan (-2,-1).", "explanation": "Gunakan rumus (2a-x, 2b-y) = (2-4, 2-3) = (-2,-1)."}, {"question": "Kata kunci yang paling menunjukkan soal rotasi adalah ...", "options": ["cermin", "perbesar", "putar", "geser"], "correctIndex": 2, "proof": "Ringkasan materi: kata putar → rotasi.", "explanation": "Jika ada kata diputar atau dirotasikan, berarti soal rotasi."}, {"question": "Dilatasi adalah ...", "options": ["pencerminan bangun", "pergeseran bangun", "perputaran bangun", "perkalian skala pada suatu titik atau bangun terhadap pusat tertentu"], "correctIndex": 3, "proof": "Materi menyebut dilatasi sebagai perkalian skala terhadap pusat tertentu.", "explanation": "Dilatasi berhubungan dengan pembesaran atau pengecilan."}, {"question": "Jika faktor skala k > 1, maka bangun mengalami ...", "options": ["pengecilan", "perputaran", "pencerminan", "pembesaran"], "correctIndex": 3, "proof": "Materi: k > 1 → diperbesar.", "explanation": "Faktor skala lebih dari satu membuat bangun membesar."}, {"question": "Jika 0 < k < 1, maka bangun mengalami ...", "options": ["rotasi", "pembesaran", "pengecilan", "refleksi"], "correctIndex": 2, "proof": "Materi: 0 < k < 1 → diperkecil.", "explanation": "Faktor skala kurang dari satu tetapi positif membuat bangun mengecil."}, {"question": "Jika k < 0 pada dilatasi, maka ...", "options": ["bayangan berada di sisi berlawanan terhadap pusat", "bangun hanya bergeser", "bangun menjadi garis", "bangun tidak berubah"], "correctIndex": 0, "proof": "Materi: k < 0 → bayangan berlawanan arah dari pusat.", "explanation": "Tanda negatif membuat bayangan berpindah ke sisi berlawanan terhadap pusat."}, {"question": "Rumus dilatasi dengan pusat O(0,0) adalah ...", "options": ["(kx, ky)", "(x/k, y/k)", "(x+k, y+k)", "(a+kx, b+ky)"], "correctIndex": 0, "proof": "Materi: pusat O(0,0) → (x,y) menjadi (kx,ky).", "explanation": "Jika pusat di O(0,0), kedua koordinat cukup dikali k."}, {"question": "Titik (2,3) didilatasi terhadap pusat (0,0) dengan faktor skala 2. Bayangannya adalah ...", "options": ["(-4,-6)", "(4,3)", "(2,6)", "(4,6)"], "correctIndex": 3, "proof": "Contoh pada materi: (2,3) dengan faktor skala 2 menjadi (4,6).", "explanation": "Kalikan tiap koordinat dengan 2."}, {"question": "Rumus dilatasi dengan pusat (a,b) adalah ...", "options": ["(a + k(x-a), b + k(y-b))", "(2a-x, 2b-y)", "(a-kx, b-ky)", "(x+a, y+b)"], "correctIndex": 0, "proof": "Materi memberi rumus umum dilatasi pusat (a,b): (a+k(x-a), b+k(y-b)).", "explanation": "Rumus ini dipakai jika pusat dilatasi tidak berada di O(0,0)."}, {"question": "Titik (4,5) didilatasi terhadap pusat (1,1) dengan faktor skala 2. Bayangannya adalah ...", "options": ["(7,9)", "(8,10)", "(3,4)", "(6,8)"], "correctIndex": 0, "proof": "Contoh pada materi: titik (4,5), pusat (1,1), faktor skala 2 menghasilkan (7,9).", "explanation": "Gunakan rumus: x'=1+2(4-1)=7 dan y'=1+2(5-1)=9."}, {"question": "Titik (5,3) didilatasi terhadap pusat (1,1) dengan faktor skala 1/2. Bayangannya adalah ...", "options": ["(3,1)", "(2,3)", "(3,2)", "(5,2)"], "correctIndex": 2, "proof": "Contoh pada materi: titik (5,3), pusat (1,1), faktor skala 1/2 menghasilkan (3,2).", "explanation": "Gunakan rumus pusat (a,b) dengan k pecahan."}, {"question": "Titik (2,1) didilatasi terhadap pusat (0,0) dengan faktor skala -2. Bayangannya adalah ...", "options": ["(0,-2)", "(4,2)", "(-4,-2)", "(-2,-1)"], "correctIndex": 2, "proof": "Contoh pada materi: titik (2,1), pusat (0,0), faktor skala -2 menghasilkan (-4,-2).", "explanation": "Kalikan kedua koordinat dengan -2."}, {"question": "Jika titik (2,3) menjadi (6,9) oleh dilatasi berpusat di O(0,0), maka faktor skalanya adalah ...", "options": ["3", "1/3", "6", "2"], "correctIndex": 0, "proof": "Materi: k = x'/x = y'/y. Dari (2,3) ke (6,9), k = 6/2 = 3.", "explanation": "Bandingkan bayangan dengan titik asal."}, {"question": "Jika sisi asli 4 cm dan sisi bayangan 10 cm, maka faktor skala adalah ...", "options": ["6/4", "3", "2/5", "5/2"], "correctIndex": 3, "proof": "Materi memberi contoh faktor skala dari gambar: panjang bayangan : panjang asli = 10/4 = 5/2.", "explanation": "Faktor skala diperoleh dari perbandingan panjang bayangan terhadap panjang asli."}, {"question": "Kata kunci yang paling menunjukkan soal dilatasi adalah ...", "options": ["perbesar atau perkecil", "geser", "cermin", "putar"], "correctIndex": 0, "proof": "Ringkasan materi: kata perbesar/perkecil → dilatasi.", "explanation": "Dilatasi selalu berkaitan dengan faktor skala pembesaran atau pengecilan."}, {"question": "Jika pusat dilatasi berada di O(0,0), maka mencari bayangan titik dilakukan dengan ...", "options": ["menukar x dan y", "mengubah tanda kedua koordinat", "mengalikan setiap koordinat dengan faktor skala", "mengurangi kedua koordinat dengan faktor skala"], "correctIndex": 2, "proof": "Materi: pusat O(0,0) → (x,y) menjadi (kx,ky).", "explanation": "Karena pusatnya O(0,0), cukup kalikan x dan y dengan faktor skala k."}];
+const LETTERS = ["A","B","C","D"];
+const bgm = document.getElementById("bgm");
+const screens = {
+  material: document.getElementById("screen-material"),
+  quiz: document.getElementById("screen-quiz"),
+  result: document.getElementById("screen-result")
+};
+const startBtn = document.getElementById("startBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const finishBtn = document.getElementById("finishBtn");
+const reviewBtn = document.getElementById("reviewBtn");
+const restartBtn = document.getElementById("restartBtn");
+const counter = document.getElementById("counter");
+const scoreLive = document.getElementById("scoreLive");
+const bar = document.getElementById("bar");
+const questionText = document.getElementById("questionText");
+const choicesBox = document.getElementById("choicesBox");
+const feedbackBox = document.getElementById("feedbackBox");
+const statusText = document.getElementById("statusText");
+const yourAnswer = document.getElementById("yourAnswer");
+const correctAnswer = document.getElementById("correctAnswer");
+const proofText = document.getElementById("proofText");
+const explainText = document.getElementById("explainText");
+const finalScore = document.getElementById("finalScore");
+const scoreSummary = document.getElementById("scoreSummary");
+const wrongReview = document.getElementById("wrongReview");
+
+let currentIndex = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let locked = Array(QUESTIONS.length).fill(false);
+
+function tryPlayAudio() {
+  const p = bgm.play();
+  if (p && typeof p.catch === "function") p.catch(() => {});
+}
+function showScreen(name) {
+  Object.values(screens).forEach(el => el.classList.remove("active"));
+  screens[name].classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  tryPlayAudio();
+}
+function getScore() {
+  let score = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (answers[i] === q.correctIndex) score++;
+  });
+  return score;
+}
+function formatChoice(q, idx) {
+  return `${LETTERS[idx]}. ${q.options[idx]}`;
+}
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  const picked = answers[currentIndex];
+  const isLocked = locked[currentIndex];
+
+  counter.textContent = `Soal ${currentIndex + 1} dari ${QUESTIONS.length}`;
+  scoreLive.textContent = `Skor sementara: ${getScore()}`;
+  bar.style.width = `${(currentIndex / QUESTIONS.length) * 100}%`;
+  questionText.textContent = q.question;
+  choicesBox.innerHTML = "";
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = `${LETTERS[idx]}. ${opt}`;
+
+    if (isLocked) {
+      btn.classList.add("disabled");
+      if (idx === q.correctIndex) btn.classList.add("correct");
+      if (picked === idx && idx !== q.correctIndex) btn.classList.add("wrong");
+    }
+
+    btn.addEventListener("click", () => {
+      if (locked[currentIndex]) return;
+      answers[currentIndex] = idx;
+      locked[currentIndex] = true;
+      renderQuestion();
+    });
+
+    choicesBox.appendChild(btn);
+  });
+
+  if (isLocked) {
+    feedbackBox.classList.add("show");
+    const right = picked === q.correctIndex;
+    statusText.textContent = right ? "Jawaban kamu benar." : "Jawaban kamu salah.";
+    statusText.className = "status " + (right ? "ok" : "no");
+    yourAnswer.textContent = picked === null ? "-" : formatChoice(q, picked);
+    correctAnswer.textContent = formatChoice(q, q.correctIndex);
+    proofText.textContent = q.proof;
+    explainText.textContent = q.explanation;
+  } else {
+    feedbackBox.classList.remove("show");
+    statusText.textContent = "";
+    yourAnswer.textContent = "";
+    correctAnswer.textContent = "";
+    proofText.textContent = "";
+    explainText.textContent = "";
+  }
+
+  prevBtn.classList.toggle("hidden", currentIndex === 0);
+  nextBtn.classList.toggle("hidden", !isLocked || currentIndex >= QUESTIONS.length - 1);
+  finishBtn.classList.toggle("hidden", !(currentIndex === QUESTIONS.length - 1 && isLocked));
+}
+function showResult() {
+  const score = getScore();
+  const nilai = Math.round((score / QUESTIONS.length) * 100);
+  finalScore.textContent = nilai;
+  scoreSummary.textContent = `Benar ${score} dari ${QUESTIONS.length} soal.`;
+
+  wrongReview.innerHTML = "";
+  const wrongs = [];
+  QUESTIONS.forEach((q, i) => {
+    if (answers[i] !== q.correctIndex) wrongs.push({ q, i });
+  });
+
+  if (wrongs.length === 0) {
+    wrongReview.innerHTML = '<div class="reviewItem"><h4 class="good">Semua jawaban benar.</h4><div>Kamu menjawab 50 soal dengan tepat.</div></div>';
+  } else {
+    wrongs.forEach(item => {
+      const i = item.i;
+      const q = item.q;
+      const user = answers[i] === null ? "Belum dijawab" : formatChoice(q, answers[i]);
+      const box = document.createElement("div");
+      box.className = "reviewItem";
+      box.innerHTML = `
+        <h4>Soal ${i + 1}</h4>
+        <div style="margin-bottom:6px;">${q.question}</div>
+        <div class="bad"><strong>Jawaban kamu:</strong> ${user}</div>
+        <div class="good" style="margin-top:4px;"><strong>Jawaban benar:</strong> ${formatChoice(q, q.correctIndex)}</div>
+        <div style="margin-top:8px;"><strong>Bukti:</strong> ${q.proof}</div>
+        <div style="margin-top:6px;"><strong>Penjelasan:</strong> ${q.explanation}</div>
+      `;
+      wrongReview.appendChild(box);
+    });
+  }
+
+  showScreen("result");
+}
+
+startBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  locked = Array(QUESTIONS.length).fill(false);
+  showScreen("quiz");
+  renderQuestion();
+});
+prevBtn.addEventListener("click", () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+});
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < QUESTIONS.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+});
+finishBtn.addEventListener("click", showResult);
+reviewBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  showScreen("quiz");
+  renderQuestion();
+});
+restartBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  locked = Array(QUESTIONS.length).fill(false);
+  showScreen("material");
+});
+
+window.addEventListener("load", tryPlayAudio);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) tryPlayAudio();
+});
+["click","touchstart","pointerdown"].forEach(evt => {
+  document.addEventListener(evt, tryPlayAudio, { once: true });
+});
+</script>
+</body>
+</html>
